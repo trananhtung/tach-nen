@@ -1,0 +1,7 @@
+# The ONNX Runtime binaries for macOS are built for 13.4 and carry Core ML code that asks the
+# compiler runtime for the system version, so that runtime has to be linked in.
+[target.'cfg(target_os = "macos")']
+rustflags = ["-C", "link-arg=-fapple-link-rtlib"]
+
+[env]
+MACOSX_DEPLOYMENT_TARGET = "13.4"
